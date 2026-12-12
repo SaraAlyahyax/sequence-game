@@ -1,334 +1,38 @@
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sequence Memory Game</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(ellipse at bottom, #2d3748 0%, #1a202c 100%);
-            color: #f8fafc;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .card {
-            transition: background-color 0.1s, transform 0.1s;
-            cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .card.active, .card:active:not(.disabled) {
-            background-color: #5fcf80;
-            transform: scale(0.95);
-            box-shadow: 0 0 20px #5fcf80;
-        }
-        .card.disabled {
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-        .glass-ui {
-            background-color: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .fade-in {
-            animation: fadeIn 0.5s ease-in-out forwards;
-        }
-        .fade-out {
-            animation: fadeOut 0.5s ease-in-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeOut {
-            from { opacity: 1; transform: translateY(0); }
-            to { opacity: 0; transform: translateY(-20px); visibility: hidden; }
-        }
-    </style>
-</head>
-<body class="flex items-center justify-center min-h-screen p-4">
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f5ec"><title>Sequence Memory | Sarah Alyahya</title><style>
+:root{--paper:#f9f5ec;--ink:#241e26;--plum:#62365b;--lav:#e9d3e2;--peach:#fbb57d;--dark:#2a202b;--line:#d5c0d0;--muted:#584b58}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}a{color:inherit;text-underline-offset:.25em}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid var(--plum);outline-offset:4px}button:disabled{cursor:default}main{width:min(calc(100% - 32px),470px);margin:clamp(18px,4vh,42px) auto}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.14em;font-size:.7rem;color:var(--plum);display:flex;align-items:center;gap:8px}.brand b{width:33px;height:33px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;letter-spacing:0}.lang,.mode{background:none;border:1px solid #bca5b7;border-radius:30px;padding:7px 10px;font-size:.79rem;font-weight:750;min-height:44px}.mode[aria-pressed=true],.main-btn{background:var(--dark);color:#fff;border-color:var(--dark)}.mode:disabled{opacity:.62}.hero{position:relative;padding:16px 0 15px}h1{font-size:clamp(2.45rem,9vw,3.85rem);line-height:1.06;letter-spacing:-.065em;margin:0 0 6px}html[lang=ar] h1{letter-spacing:0;font-size:clamp(2rem,8vw,3rem);line-height:1.2}.deck{margin:0;font-size:.93rem;color:var(--muted)}.machine{position:relative;border:1px solid var(--line);border-radius:21px;padding:14px 17px 16px;background:#fdfaf5;box-shadow:0 12px 24px #3b223212}.bar{margin-bottom:9px}.modes{display:flex;gap:6px}.label{font-size:.75rem;font-weight:800;color:var(--plum)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.stat{background:#f3e7ef;border:1px solid #ebdbe7;border-radius:9px;padding:6px 9px}.stat span{display:block;color:var(--muted);font-size:.72rem}.stat b{font-size:1rem;font-variant-numeric:tabular-nums}.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));direction:ltr;gap:6px;width:min(100%,258px);margin:auto}.tile{aspect-ratio:1;min-width:0;min-height:44px;padding:0;border:1px solid #ae91a8;border-radius:11px;background:var(--lav);color:var(--plum);font-size:1.1rem;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 0 #cfb5c9}.tile:not(:disabled):hover{background:#efdce9}.tile.chosen,.tile.flash{background:var(--peach);color:#2f2030;border-color:#875443;box-shadow:inset 0 0 0 2px #fff0df}.tile.matched{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:none}.tile.miss{background:#6b4363;color:#fff}.tile[data-shown=false] .symbol{display:none}.tile[data-shown=true] .back{display:none}.symbol{font-size:clamp(1.05rem,5vw,1.65rem)}.status{font-size:.88rem;font-weight:650;color:var(--muted);min-height:2.7em;margin:10px 0 7px;display:flex;align-items:center}.main-btn{width:100%;border:1px solid var(--dark);border-radius:9px;padding:8px;min-height:44px;font-weight:800}.main-btn:hover{background:var(--plum)}footer{font-size:.76rem;margin-top:15px;color:var(--muted)}footer span{color:var(--plum);font-weight:750}[hidden]{display:none!important}@media(max-width:365px){main{width:calc(100% - 20px)}.machine{padding-inline:12px}.mode{padding-inline:8px}.tile{border-radius:9px}}@media(prefers-reduced-motion:no-preference){.tile{transition:background-color .12s,color .12s}} 
+</style></head><body><main><header><span class="brand" dir="ltr"><b aria-hidden="true">SA</b>SA ARCADE / 02</span><button type="button" class="lang" id="switch">العربية</button></header><div class="hero"><h1 id="title">Sequence Memory</h1><p class="deck" id="intro"></p></div><section class="machine" aria-labelledby="title"><div class="bar"><span class="label" id="modeLabel"></span><div class="modes" role="group" aria-labelledby="modeLabel"><button type="button" class="mode" id="option1" aria-pressed="true"></button><button type="button" class="mode" id="option2" aria-pressed="false"></button></div></div><div class="stats"><div class="stat"><span id="stat1"></span><b id="score">—</b></div><div class="stat"><span id="stat2"></span><b id="best">—</b></div><div class="stat"><span id="stat3"></span><b dir="ltr" id="time">00:00</b></div></div><div id="board" class="board" role="group" style="--cols:3"></div><p id="status" class="status" role="status"></p><button id="primary" class="main-btn" type="button">Start</button><noscript>This game needs JavaScript. تحتاج اللعبة إلى JavaScript.</noscript></section><footer><a href="https://saraalyahyax.github.io/Alyahya-website/" id="home">Sarah Alyahya</a><span aria-hidden="true">✦</span></footer></main><script>'use strict';const copy={"en":{"switch":"العربية","switchLabel":"Switch to Arabic","stat3":"Time","home":"Sarah Alyahya · Portfolio","restart":"New game","again":"Play again","start":"Start","title":"Sequence Memory","intro":"Watch the lights. Repeat the order.","modeLabel":"Tempo","option1":"Steady","option2":"Quick","stat1":"Level","stat2":"Best cleared","board":"Numbered sequence tiles","idle":"Start a round. On a keyboard, use keys 1–9.","watch":"Remember which tiles light up and in what order.","turn":"Your turn. Repeat the sequence.","win":"Correct! Next round adds a tile.","lost":"Not quite. Start again when you’re ready.","square":"Tile"},"ar":{"switch":"English","switchLabel":"Switch to English","stat3":"الوقت","home":"ساره اليحيى · البورتفوليو","restart":"جولة جديدة","again":"العب مرة ثانية","start":"ابدأ","title":"ذاكرة التسلسل","intro":"راقب المربعات المضيئة وكرّر ترتيبها.","modeLabel":"السرعة","option1":"هادئ","option2":"سريع","stat1":"المستوى","stat2":"أفضل مستوى","board":"مربعات التسلسل المرقمة","idle":"اضغط ابدأ. للّعب بالكيبورد، استخدم الأرقام من ١ إلى ٩.","watch":"احفظ المربعات اللي تضيء وترتيبها.","turn":"دورك. كرّر نفس الترتيب.","win":"صحيح! الجولة الجاية فيها مربع زيادة.","lost":"مو نفس الترتيب. جرّب مرة ثانية.","square":"المربع"}};
+const $=id=>document.getElementById(id), sh=(x)=>{const a=x.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,String(v))}catch{}}};
+let lang=mem.get('sa.arcade.lang')==='ar'?'ar':'en', startAt=0, elapsed=0,timing=false;
+const L=()=>copy[lang], n=x=>new Intl.NumberFormat(lang==='ar'?'ar-SA':'en').format(x);
+const fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+function tick(){let sec=timing?Math.floor((Date.now()-startAt)/1000):elapsed;$('time').textContent=fmt(sec);}
+function stopClock(){if(timing)elapsed=Math.floor((Date.now()-startAt)/1000);timing=false;tick()}
+function startClock(){elapsed=0;startAt=Date.now();timing=true;tick()}
+setInterval(tick,250);
+function translate(){let l=L();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=l.title+' | Sarah Alyahya';for(let id of ['title','intro','modeLabel','option1','option2','stat1','stat2','stat3','home','switch'])$(id).textContent=l[id];$('switch').setAttribute('aria-label',l.switchLabel);$('switch').lang=lang==='ar'?'en':'ar';$('board').setAttribute('aria-label',l.board);tick();}
+$('switch').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';mem.set('sa.arcade.lang',lang);translate();paint()});
 
-    <main id="game-container" class="w-full max-w-sm mx-auto text-center">
-        <!-- Start Screen -->
-        <div id="start-screen" class="fade-in">
-            <h1 class="text-5xl font-black text-white mb-2">Sequence</h1>
-            <p class="text-[#8be0a4] font-bold text-5xl mb-6">Memory</p>
-            <p class="text-slate-400 mb-8">Watch the pattern, then repeat it.</p>
-            <div class="mb-8">
-                <p class="text-slate-500 text-sm">BEST LEVEL</p>
-                <p id="best-level-display" class="text-3xl font-bold text-white">--</p>
-            </div>
-            <button id="start-btn" class="w-full bg-[#5fcf80] text-slate-900 font-bold py-4 px-6 rounded-xl shadow-lg shadow-[#5fcf80]/20 hover:bg-[#8be0a4] transition-all duration-300 transform hover:scale-105">
-                Start Game
-            </button>
-        </div>
-
-        <!-- Game Screen -->
-        <div id="game-screen" class="hidden w-full">
-            <div class="flex justify-between items-center glass-ui p-4 rounded-xl shadow-lg mb-6">
-                <div>
-                    <span class="text-xs text-slate-400">LEVEL</span>
-                    <p id="level-display" class="text-xl font-bold">1</p>
-                </div>
-                 <p id="message-display" class="text-lg font-semibold text-[#8be0a4]">Watch</p>
-                 <div>
-                    <span class="text-xs text-slate-400">TIME</span>
-                    <p id="timer-display" class="text-xl font-bold">00:00</p>
-                </div>
-            </div>
-            <div id="game-board" class="grid grid-cols-3 gap-4">
-                <!-- Cards will be generated here -->
-            </div>
-        </div>
-        
-        <!-- Game Over Modal -->
-        <div id="game-over-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center hidden z-50 p-4">
-            <div class="glass-ui p-8 rounded-2xl shadow-2xl text-center transform scale-95 transition-transform duration-300 w-full max-w-sm">
-                <h2 class="text-4xl font-black text-red-500 mb-4">Game Over</h2>
-                <div class="flex justify-around mb-8 text-white">
-                    <div>
-                        <p class="text-slate-400 text-sm">LEVEL REACHED</p>
-                        <p id="final-level" class="text-3xl font-bold"></p>
-                    </div>
-                    <div>
-                        <p class="text-slate-400 text-sm">TIME TAKEN</p>
-                        <p id="final-time" class="text-3xl font-bold"></p>
-                    </div>
-                </div>
-                <div class="flex flex-col space-y-3 mt-8">
-                    <button id="play-again-btn" class="bg-[#5fcf80] text-slate-900 font-bold py-3 px-8 rounded-lg hover:bg-[#8be0a4] transition-colors duration-300 w-full">
-                        Play Again
-                    </button>
-                    <button id="back-to-menu-btn" class="bg-slate-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-slate-500 transition-colors duration-300 w-full">
-                        Back to Menu
-                    </button>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const startScreen = document.getElementById('start-screen');
-            const gameScreen = document.getElementById('game-screen');
-            const gameOverModal = document.getElementById('game-over-modal');
-            
-            const startBtn = document.getElementById('start-btn');
-            const playAgainBtn = document.getElementById('play-again-btn');
-            const backToMenuBtn = document.getElementById('back-to-menu-btn');
-            
-            const levelDisplay = document.getElementById('level-display');
-            const timerDisplay = document.getElementById('timer-display');
-            const bestLevelDisplay = document.getElementById('best-level-display');
-            
-            const finalLevel = document.getElementById('final-level');
-            const finalTime = document.getElementById('final-time');
-            const messageDisplay = document.getElementById('message-display');
-            const gameBoard = document.getElementById('game-board');
-
-            const CARD_COUNT = 9;
-            let sequence = [];
-            let playerSequence = [];
-            let level = 0;
-            let bestLevel = 0;
-            let isPlayerTurn = false;
-            let timerInterval;
-            let secondsElapsed = 0;
-
-            let audioContext;
-            const sounds = {};
-
-            function initAudio() {
-                if (audioContext) return;
-                try {
-                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                    sounds.click = createSound(440, 'sine');
-                    sounds.correct = createSound(587.33, 'triangle');
-                    sounds.wrong = createSound(164.81, 'sawtooth');
-                } catch (e) {
-                    console.warn("Web Audio API is not supported in this browser");
-                }
-            }
-
-            function createSound(freq, type) {
-                return () => {
-                    if (!audioContext) return;
-                    const oscillator = audioContext.createOscillator();
-                    const gainNode = audioContext.createGain();
-                    oscillator.connect(gainNode);
-                    gainNode.connect(audioContext.destination);
-                    oscillator.type = type;
-                    oscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
-                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.5);
-                };
-            }
-
-            function playSound(soundName) {
-                if (sounds[soundName]) {
-                    sounds[soundName]();
-                }
-            }
-            
-            function loadBestScore() {
-                bestLevel = localStorage.getItem('sequenceBestLevel') || 0;
-                bestLevelDisplay.textContent = bestLevel > 0 ? bestLevel : '--';
-            }
-
-            function saveBestScore() {
-                if (level > bestLevel) {
-                    bestLevel = level;
-                    localStorage.setItem('sequenceBestLevel', bestLevel);
-                }
-            }
-
-            function createBoard() {
-                gameBoard.innerHTML = '';
-                for (let i = 0; i < CARD_COUNT; i++) {
-                    const card = document.createElement('div');
-                    card.classList.add('card', 'bg-slate-800', 'h-24', 'rounded-lg', 'shadow-md');
-                    card.dataset.index = i;
-                    card.addEventListener('click', handleCardClick);
-                    gameBoard.appendChild(card);
-                }
-            }
-
-            function startGame() {
-                initAudio();
-                startScreen.classList.remove('fade-in');
-                startScreen.classList.add('fade-out');
-                setTimeout(() => {
-                    startScreen.classList.add('hidden');
-                    gameOverModal.classList.add('hidden');
-                    gameScreen.classList.remove('hidden');
-                    gameScreen.classList.remove('fade-out'); // Bug fix: ensure fade-out is removed
-                    gameScreen.classList.add('fade-in');
-                    
-                    sequence = [];
-                    playerSequence = [];
-                    level = 0;
-                    startTimer();
-                    nextLevel();
-                }, 500);
-            }
-
-            function startTimer() {
-                secondsElapsed = 0;
-                timerDisplay.textContent = '00:00';
-                timerInterval = setInterval(() => {
-                    secondsElapsed++;
-                    const minutes = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
-                    const seconds = (secondsElapsed % 60).toString().padStart(2, '0');
-                    timerDisplay.textContent = `${minutes}:${seconds}`;
-                }, 1000);
-            }
-
-            function stopTimer() {
-                clearInterval(timerInterval);
-            }
-
-            function nextLevel() {
-                level++;
-                levelDisplay.textContent = level;
-                playerSequence = [];
-                isPlayerTurn = false;
-                messageDisplay.textContent = 'Watch';
-                toggleBoardInteraction(false);
-                sequence.push(Math.floor(Math.random() * CARD_COUNT));
-                playSequence();
-            }
-            
-            async function playSequence() {
-                await new Promise(resolve => setTimeout(resolve, 700));
-                for (const cardIndex of sequence) {
-                    const card = gameBoard.querySelector(`[data-index='${cardIndex}']`);
-                    await new Promise(resolve => {
-                        setTimeout(() => {
-                            card.classList.add('active');
-                            playSound('click');
-                            setTimeout(() => {
-                                card.classList.remove('active');
-                                resolve();
-                            }, 400);
-                        }, 200);
-                    });
-                }
-                startPlayerTurn();
-            }
-
-            function startPlayerTurn() {
-                isPlayerTurn = true;
-                messageDisplay.textContent = 'Repeat';
-                toggleBoardInteraction(true);
-            }
-
-            function handleCardClick(event) {
-                if (!isPlayerTurn) return;
-                const clickedIndex = parseInt(event.target.dataset.index);
-                playerSequence.push(clickedIndex);
-                playSound('click');
-
-                event.target.classList.add('active');
-                setTimeout(() => event.target.classList.remove('active'), 200);
-
-                const currentStep = playerSequence.length - 1;
-                if (playerSequence[currentStep] !== sequence[currentStep]) {
-                    playSound('wrong');
-                    endGame();
-                    return;
-                }
-
-                if (playerSequence.length === sequence.length) {
-                    isPlayerTurn = false;
-                    setTimeout(() => {
-                        playSound('correct');
-                        nextLevel();
-                    }, 1000);
-                }
-            }
-            
-            function toggleBoardInteraction(enabled) {
-                 const cards = gameBoard.querySelectorAll('.card');
-                 cards.forEach(card => enabled ? card.classList.remove('disabled') : card.classList.add('disabled'));
-            }
-
-            function endGame() {
-                stopTimer();
-                saveBestScore();
-                finalLevel.textContent = level;
-                finalTime.textContent = timerDisplay.textContent;
-                gameOverModal.classList.remove('hidden');
-                gameOverModal.querySelector('div').classList.add('scale-100');
-            }
-            
-            function resetGame() {
-                gameOverModal.classList.add('hidden');
-                gameScreen.classList.remove('fade-in');
-                gameScreen.classList.add('fade-out');
-                 setTimeout(() => {
-                    gameScreen.classList.add('hidden');
-                    loadBestScore();
-                    startScreen.classList.remove('hidden');
-                    startScreen.classList.remove('fade-out');
-                    startScreen.classList.add('fade-in');
-                }, 500);
-            }
-
-            startBtn.addEventListener('click', startGame);
-            playAgainBtn.addEventListener('click', () => {
-                 gameOverModal.classList.add('hidden');
-                 startGame();
-            });
-            backToMenuBtn.addEventListener('click', resetGame);
-
-            createBoard();
-            loadBestScore();
-        });
-    </script>
-</body>
-</html>
-
+const board=$('board'),tiles=[];
+let mode=0,state='idle',generation=0,pattern=[],progress=0,miss=-1,active=-1;
+const key=()=>mode?'sa.sequence.completed.quick':'sa.sequence.completed.steady';
+function best(){const raw=mem.get(key());return raw===null&&!mode?Math.max(0,(Number(mem.get('sequenceBestLevel'))||0)-1):Number(raw)||0;}
+for(let i=0;i<9;i++){let b=document.createElement('button');b.type='button';b.className='tile';b.textContent=i+1;board.append(b);b.addEventListener('click',()=>input(i));tiles.push(b);}
+function paint(){
+ const l=L();$('score').textContent=pattern.length?n(pattern.length):'—';$('best').textContent=best()?n(best()):'—';$('status').textContent=state==='watch'&&active!==-1?l.watch+' '+l.square+' '+n(active+1):state==='turn'?l.turn+' '+n(progress)+' / '+n(pattern.length):l[state];$('primary').textContent=state==='idle'?l.start:state==='lost'?l.again:l.restart;board.dataset.state=state;
+ ['option1','option2'].forEach((id,i)=>{$(id).setAttribute('aria-pressed',String(i===mode));$(id).disabled=['watch','turn','win'].includes(state);});
+ tiles.forEach((b,i)=>{b.textContent=n(i+1);b.disabled=state!=='turn';b.classList.toggle('flash',i===active);b.classList.toggle('miss',i===miss);b.setAttribute('aria-label',l.square+' '+n(i+1));});
+}
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function extend(){const good=[0,1,2,3,4,5,6,7,8].filter(i=>i!==pattern.at(-1));pattern.push(good[Math.floor(Math.random()*good.length)]);}
+async function show(g){state='watch';progress=0;active=-1;paint();await pause(330);for(const i of pattern){if(g!==generation)return;active=i;paint();await pause(mode?310:550);if(g!==generation)return;active=-1;paint();await pause(mode?150:235);}if(g!==generation)return;state='turn';paint();tiles[0].focus({preventScroll:true});}
+function start(){generation++;pattern=[];progress=0;miss=-1;active=-1;startClock();extend();void show(generation)}
+function input(i){
+ if(state!=='turn')return;
+ if(i!==pattern[progress]){state='lost';active=-1;miss=i;stopClock();paint();$('primary').focus({preventScroll:true});return;}
+ active=i;progress++;let g=generation;paint();setTimeout(()=>{if(g===generation&&state==='turn'&&active===i){active=-1;paint()}},180);
+ if(progress===pattern.length){if(pattern.length>best())mem.set(key(),pattern.length);state='win';paint();setTimeout(()=>{if(g!==generation)return;extend();void show(g)},720);}
+}
+['option1','option2'].forEach((id,i)=>$(id).addEventListener('click',()=>{if(mode!==i){generation++;mode=i;pattern=[];state='idle';miss=-1;active=-1;stopClock();elapsed=0;tick();paint();}}));
+$('primary').addEventListener('click',start);window.addEventListener('keydown',e=>{if(state==='turn'&&!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&/^[1-9]$/.test(e.key)){e.preventDefault();input(+e.key-1);}});translate();paint();
+</script></body></html>
